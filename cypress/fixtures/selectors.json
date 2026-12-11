@@ -1,0 +1,22 @@
+{
+  "mainPage": {
+    "movieCard": ".movie",
+    "movieTitle": ".movie__title",
+    "sessionTime": ".movie-seances__time:not(.acceptin-button-disabled)"
+  },
+  "loginPage": {
+    "emailInput": "input[name='email']",
+    "passwordInput": "input[name='password']",
+    "submitButton": ".login__button",
+    "adminHeader": ".conf-step__title"
+  },
+  "adminPage": {
+    "hallTitle": ".conf-step__list li",
+    "movieTitle": ".conf-step__movie-title"
+  },
+  "bookingPage": {
+    "seat": ".buying-scheme__chair_standart:not(.buying-scheme__chair_taken)",
+    "bookButton": ".acceptin-button",
+    "successMessage": ".ticket__check-title"
+  }
+}

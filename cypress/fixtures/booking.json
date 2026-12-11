@@ -1,0 +1,47 @@
+describe('Бронирование билета в QAMID', () => {
+  let movieName;
+  let hallName;
+
+  before(() => {
+    cy.fixture('selectors').as('selectors');
+    cy.fixture('auth').as('authData');
+
+    cy.visit('/admin');
+    cy.get('@selectors').then((selectors) => {
+      cy.get('@authData').then((auth) => {
+        cy.get(selectors.loginPage.emailInput).type(auth.validUser.email);
+        cy.get(selectors.loginPage.passwordInput).type(auth.validUser.password);
+        cy.get(selectors.loginPage.submitButton).click();
+      });
+    });
+
+    cy.get('@selectors').then((selectors) => {
+      cy.get(selectors.adminPage.hallTitle).first().invoke('text').then((text) => {
+        hallName = text.trim();
+      });
+      
+      cy.get(selectors.adminPage.movieTitle).first().invoke('text').then((text) => {
+        movieName = text.trim();
+      });
+    });
+  });
+
+  it('должен успешно забронировать билет на фильм из админки', () => {
+    cy.fixture('selectors').then((selectors) => {
+      cy.visit('/');
+
+      cy.contains(selectors.mainPage.movieCard, movieName).click();
+
+      cy.get(selectors.mainPage.sessionTime).first().click();
+
+      cy.contains(hallName).should('be.visible');
+
+      cy.get(selectors.bookingPage.seat).first().click();
+
+      cy.get(selectors.bookingPage.bookButton).click();
+
+      cy.get(selectors.bookingPage.successMessage).should('be.visible');
+      cy.contains('Вы выбрали билеты').should('be.visible');
+    });
+  });
+});
